@@ -10,8 +10,21 @@ var connectionString = builder.Configuration
     ?? throw new InvalidOperationException(
         "DefaultConnection was not found.");
 
+// SQL Server locally, PostgreSQL on Render
+var usePostgres = builder.Configuration
+    .GetValue<bool>("UsePostgres");
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString));
+{
+    if (usePostgres)
+    {
+        options.UseNpgsql(connectionString);
+    }
+    else
+    {
+        options.UseSqlServer(connectionString);
+    }
+});
 
 // IDENTITY CONFIGURATION
 builder.Services
@@ -44,7 +57,6 @@ using (var scope = app.Services.CreateScope())
 
     const string adminRole = "Admin";
 
-    // Create Admin role if it does not exist
     if (!await roleManager.RoleExistsAsync(adminRole))
     {
         var roleResult = await roleManager.CreateAsync(
@@ -58,7 +70,7 @@ using (var scope = app.Services.CreateScope())
         }
     }
 
-    // Admin credentials come from User Secrets
+    // Credentials come from configuration, not source code
     var adminEmail = app.Configuration["AdminSeed:Email"];
     var adminPassword = app.Configuration["AdminSeed:Password"];
 
@@ -131,3 +143,4 @@ app.MapControllerRoute(
 app.MapRazorPages();
 
 app.Run();
+

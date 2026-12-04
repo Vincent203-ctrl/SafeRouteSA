@@ -1,4 +1,4 @@
-﻿
+﻿@model SafeRouteSA.Web.ViewModels.HomeStatisticsViewModel
 @{
     ViewData["Title"] = "Home";
 }
@@ -20,8 +20,8 @@
             </h1>
 
             <p class="sr-hero-description">
-                Report incidents, identify locations using
-                interactive GPS maps, and manage your reports
+                Stay informed, report incidents, identify locations
+                using interactive GPS maps, and manage your reports
                 through one simple and secure platform.
             </p>
 
@@ -43,7 +43,7 @@
 
             <div class="sr-hero-note">
                 <span class="sr-note-icon">&#9432;</span>
-                Portfolio demonstration platform.
+                Community safety and incident reporting.
                 Not connected to emergency services.
             </div>
 
@@ -57,7 +57,10 @@
                         <span class="sr-preview-symbol">&#9670;</span>
                         SAFEROUTE SA
                     </div>
-                    <span class="sr-preview-demo">DEMO</span>
+
+                    <span class="sr-preview-demo">
+                        PLATFORM PREVIEW
+                    </span>
                 </div>
 
                 <div class="sr-preview-body">
@@ -89,12 +92,111 @@
                             <small>LOCATION SELECTION</small>
                             <strong>Interactive GPS Map</strong>
                         </div>
+
                         <span class="sr-preview-check">&#10003;</span>
                     </div>
 
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- LIVE PLATFORM STATISTICS -->
+    <section class="sr-section sr-statistics-section">
+
+        <div class="sr-section-heading">
+            <span class="sr-section-label">
+                PLATFORM ACTIVITY
+            </span>
+
+            <h2>Community Safety Overview</h2>
+
+            <p>
+                Explore live reporting activity and administrator
+                review statistics across the SafeRoute SA platform.
+            </p>
+        </div>
+
+        <div class="sr-statistics-grid">
+
+            <!-- TOTAL REPORTS -->
+            <article class="sr-stat-card sr-stat-total">
+
+                <div class="sr-stat-icon">
+                    <i class="bi bi-file-earmark-text"></i>
+                </div>
+
+                <strong class="sr-stat-number">
+                    @Model.TotalReports.ToString("N0")
+                </strong>
+
+                <h3>Total Reports</h3>
+
+                <p>All submitted reports</p>
+
+            </article>
+
+            <!-- APPROVED REPORTS -->
+            <article class="sr-stat-card sr-stat-approved">
+
+                <div class="sr-stat-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <strong class="sr-stat-number">
+                    @Model.ApprovedReports.ToString("N0")
+                </strong>
+
+                <h3>Approved Reports</h3>
+
+                <p>Approved by administrators</p>
+
+            </article>
+
+            <!-- PENDING REPORTS -->
+            <article class="sr-stat-card sr-stat-pending">
+
+                <div class="sr-stat-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <strong class="sr-stat-number">
+                    @Model.PendingReports.ToString("N0")
+                </strong>
+
+                <h3>Pending Approval</h3>
+
+                <p>Awaiting administrator review</p>
+
+            </article>
+
+            <!-- REJECTED REPORTS -->
+            <article class="sr-stat-card sr-stat-rejected">
+
+                <div class="sr-stat-icon">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+
+                <strong class="sr-stat-number">
+                    @Model.RejectedReports.ToString("N0")
+                </strong>
+
+                <h3>Rejected Reports</h3>
+
+                <p>Not approved by administrators</p>
+
+            </article>
+
+        </div>
+
+        <div class="sr-statistics-note">
+            <span class="sr-live-dot"></span>
+
+            Live platform data &bull;
+            Includes test and demonstration submissions.
+            Not official crime statistics.
+        </div>
+
     </section>
 
     <!-- FEATURES SECTION -->
@@ -106,8 +208,8 @@
             <h2>Everything you need to report incidents</h2>
 
             <p>
-                Simple tools designed to make incident
-                reporting easier and more organised.
+                Practical tools designed to make community incident
+                reporting simple, accessible and organised.
             </p>
         </div>
 
@@ -150,12 +252,12 @@
             <article class="sr-feature-card">
                 <div class="sr-feature-icon">&#9670;</div>
 
-                <h3>Account-Based Access</h3>
+                <h3>Secure Account Access</h3>
 
                 <p>
-                    Register and sign in through the
-                    application's authentication system
-                    to access account-related features.
+                    Create your personal account, sign in securely,
+                    and access your incident reports through
+                    our account-based authentication system.
                 </p>
 
                 <a asp-area="Identity"
@@ -172,15 +274,21 @@
 
         <div class="sr-section-heading">
             <span class="sr-section-label">HOW IT WORKS</span>
+
             <h2>Three simple steps</h2>
-            <p>Reporting an incident doesn't need to be complicated.</p>
+
+            <p>
+                Reporting an incident doesn't need to be complicated.
+            </p>
         </div>
 
         <div class="sr-steps-grid">
 
             <div class="sr-step">
                 <div class="sr-step-number">01</div>
+
                 <h3>Describe the incident</h3>
+
                 <p>
                     Enter the incident title, category,
                     description, and location details.
@@ -189,7 +297,9 @@
 
             <div class="sr-step">
                 <div class="sr-step-number">02</div>
+
                 <h3>Select the location</h3>
+
                 <p>
                     Use GPS detection or click the map
                     to place an accurate incident marker.
@@ -198,10 +308,12 @@
 
             <div class="sr-step">
                 <div class="sr-step-number">03</div>
+
                 <h3>Submit your report</h3>
+
                 <p>
-                    Save the demonstration report and
-                    access it from the reports section.
+                    Submit your incident report and access
+                    its details from your personal reports section.
                 </p>
             </div>
 
@@ -210,14 +322,15 @@
 
     <!-- CALL TO ACTION -->
     <section class="sr-cta">
+
         <div>
             <span class="sr-section-label">GET STARTED</span>
 
             <h2>Ready to report an incident?</h2>
 
             <p>
-                Use SafeRoute SA to document incidents
-                and select their locations.
+                Take the first step towards safer communities.
+                Document incidents and their locations with SafeRoute SA.
             </p>
         </div>
 
@@ -227,17 +340,22 @@
             Report an Incident
             <span aria-hidden="true">&rarr;</span>
         </a>
+
     </section>
 
     <!-- DISCLAIMER -->
     <div class="sr-disclaimer">
         <strong>Important:</strong>
-        SafeRoute SA is currently a portfolio demonstration.
-        Reports submitted here are not monitored by police,
-        emergency responders, or other public safety agencies.
-        For an emergency, contact the appropriate official
+        SafeRoute SA is an independent software development
+        portfolio project showcasing a community safety and
+        incident reporting platform.
+
+        It is not an official emergency response service.
+        Reports submitted through this platform are not monitored
+        by police, emergency responders, or public safety agencies.
+
+        For emergencies, contact the appropriate official
         emergency service.
     </div>
 
 </div>
-

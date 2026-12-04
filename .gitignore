@@ -30,3 +30,9 @@ secrets.json
 
 # Local SQL scripts
 SQLQuery1.sql
+
+# Deployment folders
+publish/
+publish-small/
+publish-final/
+SafeRouteSA_Production.sql
